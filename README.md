@@ -35,3 +35,18 @@ Developed an IoT-based environmental monitoring system by integrating sensor tec
 ## Project Domain
 Internet of Things (IoT) and Cloud Computing.
 
+## Project Screenshots
+
+### AWS IoT Core - MQTT Connection
+![MQTT Connection](MQTT-Connection.webp.png)
+
+### AWS DynamoDB - Sensor Readings
+![DynamoDB](DynamoDB-Data.webp.png)
+
+### Environmental Monitoring Dashboard
+![Dashboard 1](Dashboard-1.webp.png)
+
+![Dashboard 2](Dashboard-2.webp.png)
+
+### Serial Monitor Output
+![Serial Monitor](Serial-Monitor.png.png)
