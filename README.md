@@ -58,3 +58,19 @@ This repository sketch contains placeholders only. Do not commit real Wi-Fi pass
 
 ## Project Domain
 Internet of Things (IoT) and Cloud Computing.
+## Project Screenshots
+
+### Live Monitoring Dashboard
+![Dashboard](Dashboard-1.webp.png)
+
+### Environmental Monitoring History
+![Dashboard History](Dashboard-2.webp.png)
+
+### AWS DynamoDB Data
+![DynamoDB](DynamoDB-Data.webp.png)
+
+### MQTT Connection
+![MQTT](MQTT-Connection.webp.png)
+
+### Serial Monitor Output
+![Serial Monitor](Serial-Monitor.png.png)
