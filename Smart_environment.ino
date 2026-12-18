@@ -1,13 +1,3 @@
-/*
-  Smart Environmental Monitoring System
-  ESP8266 NodeMCU + DHT11 + AWS IoT Core (MQTT)
-
-  IMPORTANT:
-  - Replace the Wi-Fi and AWS placeholders locally before running on hardware.
-  - Never publish real Wi-Fi passwords, AWS device certificates, or private keys.
-  - This file is self-contained: it does NOT require secrets.h.
-*/
-
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecureBearSSL.h>
 #include <PubSubClient.h>
@@ -21,8 +11,8 @@
 DHT dht(DHTPIN, DHTTYPE);
 
 // -------------------- Wi-Fi placeholders --------------------
-const char* WIFI_SSID = "VELAMMAL HOUSE";
-const char* WIFI_PASSWORD = "vel12345678";
+const char* WIFI_SSID = "ssid";
+const char* WIFI_PASSWORD = "password";
 
 // -------------------- AWS IoT placeholders --------------------
 const char* AWS_ENDPOINT = "YOUR_AWS_IOT_ENDPOINT";
@@ -32,12 +22,6 @@ const char* MQTT_CLIENT_ID = "ESP8266_Device";
 const char* PUBLISH_TOPIC = "esp8266/pub";
 const char* SUBSCRIBE_TOPIC = "esp8266/receive";
 
-/*
-  Paste the Amazon Root CA, your active AWS IoT device certificate,
-  and its matching private key into these strings on your LOCAL copy.
-
-  Do not commit real device credentials/private keys to a public repository.
-*/
 static const char AWS_ROOT_CA[] PROGMEM = R"EOF(
 PASTE_AMAZON_ROOT_CA_CERTIFICATE_HERE
 )EOF";
