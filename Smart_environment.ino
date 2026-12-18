@@ -1,79 +1,43 @@
-/*
-  Smart Environmental Monitoring System
-  ESP8266 NodeMCU + DHT11 + AWS IoT Core (MQTT)
-
-  IMPORTANT:
-  - Replace the Wi-Fi and AWS placeholders locally before running on hardware.
-  - Never publish real Wi-Fi passwords, AWS device certificates, or private keys.
-  - This file is self-contained: it does NOT require secrets.h.
-*/
-
 #include <ESP8266WiFi.h>
 #include <WiFiClientSecureBearSSL.h>
 #include <PubSubClient.h>
 #include <time.h>
 #include <DHT.h>
-
-// -------------------- Hardware --------------------
 #define DHTPIN D4
 #define DHTTYPE DHT11
-
 DHT dht(DHTPIN, DHTTYPE);
-
-// -------------------- Wi-Fi placeholders --------------------
-const char* WIFI_SSID = "VELAMMAL HOUSE";
-const char* WIFI_PASSWORD = "vel12345678";
-
-// -------------------- AWS IoT placeholders --------------------
+const char* WIFI_SSID = "WIFI NAME";
+const char* WIFI_PASSWORD = "WIFI PASSWORD";
 const char* AWS_ENDPOINT = "YOUR_AWS_IOT_ENDPOINT";
 const unsigned int AWS_PORT = 8883;
-
 const char* MQTT_CLIENT_ID = "ESP8266_Device";
 const char* PUBLISH_TOPIC = "esp8266/pub";
 const char* SUBSCRIBE_TOPIC = "esp8266/receive";
-
-/*
-  Paste the Amazon Root CA, your active AWS IoT device certificate,
-  and its matching private key into these strings on your LOCAL copy.
-
-  Do not commit real device credentials/private keys to a public repository.
-*/
 static const char AWS_ROOT_CA[] PROGMEM = R"EOF(
 PASTE_AMAZON_ROOT_CA_CERTIFICATE_HERE
 )EOF";
-
 static const char AWS_DEVICE_CERT[] PROGMEM = R"EOF(
 PASTE_DEVICE_CERTIFICATE_HERE
 )EOF";
-
 static const char AWS_PRIVATE_KEY[] PROGMEM = R"EOF(
 PASTE_MATCHING_DEVICE_PRIVATE_KEY_HERE
 )EOF";
-
-// -------------------- MQTT objects --------------------
 BearSSL::WiFiClientSecure secureClient;
 PubSubClient mqttClient(secureClient);
-
 const unsigned long SENSOR_INTERVAL_MS = 5000UL;
 const unsigned long RECONNECT_INTERVAL_MS = 5000UL;
-
 unsigned long lastSensorRead = 0;
 unsigned long lastReconnectAttempt = 0;
 bool timeSynchronized = false;
-
-// -------------------- MQTT callback --------------------
 void mqttCallback(char* topic, byte* payload, unsigned int length) {
   Serial.print("Message received on ");
   Serial.print(topic);
   Serial.print(": ");
-
   for (unsigned int i = 0; i < length; i++) {
     Serial.print((char)payload[i]);
   }
   Serial.println();
 }
-
-// -------------------- Wi-Fi connection --------------------
 bool connectWiFi() {
   if (WiFi.status() == WL_CONNECTED) {
     return true;
@@ -103,8 +67,6 @@ bool connectWiFi() {
   Serial.println(WiFi.localIP());
   return true;
 }
-
-// -------------------- Time synchronization --------------------
 bool synchronizeTime() {
   Serial.println("Synchronizing time...");
   configTime(0, 0, "pool.ntp.org", "time.nist.gov");
@@ -129,8 +91,6 @@ bool synchronizeTime() {
   Serial.println("Time synchronized.");
   return true;
 }
-
-// -------------------- AWS IoT MQTT connection --------------------
 bool connectAWS() {
   if (WiFi.status() != WL_CONNECTED) {
     return false;
@@ -174,8 +134,6 @@ bool connectAWS() {
 
   return true;
 }
-
-// -------------------- Read and publish sensor data --------------------
 void publishSensorReadings() {
   float temperature = dht.readTemperature();
   float humidity = dht.readHumidity();
@@ -214,8 +172,6 @@ void publishSensorReadings() {
     Serial.println("MQTT publish failed.");
   }
 }
-
-// -------------------- Setup --------------------
 void setup() {
   Serial.begin(115200);
   delay(1000);
@@ -226,8 +182,6 @@ void setup() {
     connectAWS();
   }
 }
-
-// -------------------- Main loop --------------------
 void loop() {
   if (WiFi.status() != WL_CONNECTED) {
     timeSynchronized = false;
